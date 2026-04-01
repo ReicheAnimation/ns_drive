@@ -1,0 +1,116 @@
+{
+  "name": "driving_decision_gold_set_format",
+  "version": "v1",
+  "purpose": "Gold annotation format for evaluating scene-bridge-decision formalization of driving reasoning chains.",
+  "business_rules": [
+    "Final decision rules must use only scene propositions in gold_chains[].if_scene.",
+    "Bridge propositions are intermediate judgments and must appear only in gold_chains[].via_bridge.",
+    "Decision propositions must appear only in gold_chains[].then_decision.",
+    "Each accepted proposition should have evidence copied or paraphrased from the original reasoning text.",
+    "If the current proposition catalog cannot fully express a required scene observation, record it in catalog_gaps."
+  ],
+  "top_level_fields": {
+    "catalog_version": "String. Proposition catalog version used during annotation.",
+    "annotation_guideline_version": "String. Version of this gold-set format.",
+    "entries": "Array of annotated samples."
+  },
+  "entry_fields": {
+    "annotation_id": "String. Unique gold annotation id, e.g. gold_0001.",
+    "sample_id": "String. Original dataset sample id.",
+    "split": "String. Usually train.",
+    "question_template": "String. One of avoid_collision, least_likely_incident, safest_action, unknown.",
+    "source": {
+      "question": "Original question text.",
+      "reasoning_text": "Original reasoning chain text used for formalization.",
+      "final_answer_text": "Original final answer text."
+    },
+    "gold_scene_propositions": [
+      {
+        "name": "Scene proposition name from catalog, or a proposed scene concept if listed in catalog_gaps.",
+        "evidence": "Quoted or minimally paraphrased text span.",
+        "explanation": "Why this is an environment observation proposition."
+      }
+    ],
+    "gold_bridge_propositions": [
+      {
+        "name": "Bridge proposition name from catalog.",
+        "evidence": "Quoted or minimally paraphrased text span.",
+        "explanation": "Why this is an intermediate risk / feasibility / safety judgment."
+      }
+    ],
+    "gold_decision_proposition": {
+      "name": "Decision proposition name from catalog.",
+      "evidence": "Quoted final answer or direct decision sentence.",
+      "explanation": "Why this is the final decision proposition."
+    },
+    "gold_chains": [
+      {
+        "if_scene": [
+          "Scene proposition names only."
+        ],
+        "via_bridge": [
+          "Bridge proposition names only."
+        ],
+        "then_decision": "Decision proposition name only.",
+        "explanation": "Short explanation of the chain."
+      }
+    ],
+    "rejected_system_items": {
+      "scene": [
+        {
+          "name": "System-produced proposition name.",
+          "reason": "Why it should not be accepted as a scene proposition in final rules."
+        }
+      ],
+      "bridge": [
+        {
+          "name": "System-produced proposition name.",
+          "reason": "Why it should not be accepted as a bridge proposition."
+        }
+      ],
+      "decision": [
+        {
+          "name": "System-produced proposition name.",
+          "reason": "Why it should not be accepted as the decision."
+        }
+      ]
+    },
+    "catalog_gaps": [
+      {
+        "proposed_name": "Proposed missing proposition name.",
+        "proposed_type": "scene or bridge.",
+        "evidence": "Evidence span showing why the current catalog is insufficient.",
+        "reason": "Why the proposition is needed."
+      }
+    ],
+    "annotation_notes": "Free-text comments from annotator.",
+    "status": "String. One of approved, needs_catalog_update, ambiguous."
+  },
+  "minimal_template": {
+    "annotation_id": "gold_0001",
+    "sample_id": "sample_id_here",
+    "split": "train",
+    "question_template": "avoid_collision",
+    "source": {
+      "question": "",
+      "reasoning_text": "",
+      "final_answer_text": ""
+    },
+    "gold_scene_propositions": [],
+    "gold_bridge_propositions": [],
+    "gold_decision_proposition": {
+      "name": "",
+      "evidence": "",
+      "explanation": ""
+    },
+    "gold_chains": [],
+    "rejected_system_items": {
+      "scene": [],
+      "bridge": [],
+      "decision": []
+    },
+    "catalog_gaps": [],
+    "annotation_notes": "",
+    "status": "approved"
+  }
+}

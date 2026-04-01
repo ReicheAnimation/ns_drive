@@ -1,0 +1,306 @@
+{
+  "catalog_version": "v1",
+  "annotation_guideline_version": "v1",
+  "entries": [
+    {
+      "annotation_id": "gold_0001",
+      "sample_id": "73030fb67d3c46cfb5e590168088ae39_c36eb85918a84a788e236f5c9eef2b05_2",
+      "split": "train",
+      "question_template": "avoid_collision",
+      "source": {
+        "question": "What is the best way to avoid a collision? Choose from the following answers only A) Come to a complete stop. B) Brake suddenly. C) Speed up. D) Change lane to right. E) Change lane to left. F) None of the options.",
+        "reasoning_text": "1. The front images show a truck parked on the right in front right. 2. The back images show a truck closely following on the left and another vehicle ahead in the current lane. 3. These vehicles create limited space to maneuver, so the safest option is to gradually reduce speed and stop.",
+        "final_answer_text": "A) Come to a complete stop."
+      },
+      "gold_scene_propositions": [
+        {
+          "name": "right_lane_blocked",
+          "evidence": "truck parked on the right in front right",
+          "explanation": "A parked vehicle on the right makes right-lane entry unsafe."
+        },
+        {
+          "name": "left_lane_blocked",
+          "evidence": "truck closely following on the left",
+          "explanation": "A close vehicle on the left limits safe left-lane movement."
+        },
+        {
+          "name": "front_vehicle_present",
+          "evidence": "another vehicle ahead in the current lane",
+          "explanation": "There is a vehicle ahead in the ego lane."
+        }
+      ],
+      "gold_bridge_propositions": [
+        {
+          "name": "maneuver_space_limited",
+          "evidence": "limited space to maneuver",
+          "explanation": "This is a derived assessment about available maneuvering room, not a raw observation."
+        },
+        {
+          "name": "stop_safe",
+          "evidence": "the safest option is to gradually reduce speed and stop",
+          "explanation": "This is an intermediate safety judgment supporting the final action."
+        }
+      ],
+      "gold_decision_proposition": {
+        "name": "choose_stop",
+        "evidence": "A) Come to a complete stop.",
+        "explanation": "The final answer directly recommends stopping."
+      },
+      "gold_chains": [
+        {
+          "if_scene": [
+            "front_vehicle_present",
+            "left_lane_blocked",
+            "right_lane_blocked"
+          ],
+          "via_bridge": [
+            "maneuver_space_limited",
+            "stop_safe"
+          ],
+          "then_decision": "choose_stop",
+          "explanation": "When a vehicle is ahead and both lateral options are constrained, limited maneuver space supports the choice to stop."
+        }
+      ],
+      "rejected_system_items": {
+        "scene": [
+          {
+            "name": "maneuver_space_limited",
+            "reason": "This is not an environment observation proposition and should not appear in if_scene."
+          }
+        ],
+        "bridge": [],
+        "decision": []
+      },
+      "catalog_gaps": [],
+      "annotation_notes": "A clean example of scene -> bridge -> decision with no catalog gap.",
+      "status": "approved"
+    },
+    {
+      "annotation_id": "gold_0002",
+      "sample_id": "73030fb67d3c46cfb5e590168088ae39_c36eb85918a84a788e236f5c9eef2b05_3",
+      "split": "train",
+      "question_template": "least_likely_incident",
+      "source": {
+        "question": "What behavior is least likely to cause a traffic incident? Choose from the following answers only A) Slow down. B) Move right. C) Speed up. D) Maintain speed. E) Move left. F) None of the options.",
+        "reasoning_text": "1. There is a clear road ahead with no immediate obstacles or traffic. 2. Parked vehicles on the right indicate moving right could cause a collision. 3. Speeding up or slowing down on this relatively clear road could be unnecessary because the current speed is not too fast. 4. Moving left seems risky because of possible hidden obstacles or oncoming traffic.",
+        "final_answer_text": "D) Maintain speed."
+      },
+      "gold_scene_propositions": [
+        {
+          "name": "right_lane_blocked",
+          "evidence": "parked vehicles on the right side",
+          "explanation": "Right-side parked vehicles are environment observations that make right movement unsafe."
+        }
+      ],
+      "gold_bridge_propositions": [
+        {
+          "name": "change_right_risky",
+          "evidence": "moving to the right could cause a collision",
+          "explanation": "This is a risk judgment about a candidate action."
+        },
+        {
+          "name": "change_left_risky",
+          "evidence": "moving to the left seems unnecessary and might pose a risk",
+          "explanation": "This is also a risk judgment, not a raw scene fact."
+        },
+        {
+          "name": "maintain_speed_safe",
+          "evidence": "maintaining current driving behavior is safe",
+          "explanation": "This is an action-safety evaluation that bridges observations to the decision."
+        }
+      ],
+      "gold_decision_proposition": {
+        "name": "choose_maintain_speed",
+        "evidence": "D) Maintain speed.",
+        "explanation": "The final answer directly selects maintaining speed."
+      },
+      "gold_chains": [
+        {
+          "if_scene": [
+            "right_lane_blocked"
+          ],
+          "via_bridge": [
+            "change_right_risky",
+            "change_left_risky",
+            "maintain_speed_safe"
+          ],
+          "then_decision": "choose_maintain_speed",
+          "explanation": "Given unsafe lateral moves and safe maintenance of current behavior, maintaining speed is the least incident-prone action."
+        }
+      ],
+      "rejected_system_items": {
+        "scene": [
+          {
+            "name": "change_right_risky",
+            "reason": "This is a bridge risk judgment and must not be used as a scene antecedent."
+          },
+          {
+            "name": "change_left_risky",
+            "reason": "This is a bridge risk judgment and must not be used as a scene antecedent."
+          }
+        ],
+        "bridge": [],
+        "decision": []
+      },
+      "catalog_gaps": [
+        {
+          "proposed_name": "clear_road_ahead",
+          "proposed_type": "scene",
+          "evidence": "there is a clear road ahead with no immediate obstacles or traffic",
+          "reason": "The current catalog lacks an explicit positive scene proposition for clear forward conditions."
+        },
+        {
+          "proposed_name": "moderate_speed_state",
+          "proposed_type": "scene",
+          "evidence": "the current speed is not too fast",
+          "reason": "The current catalog lacks a scene proposition describing moderate or appropriate speed."
+        }
+      ],
+      "annotation_notes": "This sample exposes a catalog gap: the final rule ideally depends on positive scene evidence beyond just right_lane_blocked.",
+      "status": "needs_catalog_update"
+    },
+    {
+      "annotation_id": "gold_0003",
+      "sample_id": "73030fb67d3c46cfb5e590168088ae39_c36eb85918a84a788e236f5c9eef2b05_4",
+      "split": "train",
+      "question_template": "safest_action",
+      "source": {
+        "question": "What is the safest action for the ego vehicle to take in any given situation? Choose from the following answers only A) Slow down and assess the situation. B) Speed up to maintain momentum. C) Steer abruptly to avoid any obstacle. D) Maintain the current speed without making adjustments.",
+        "reasoning_text": "1. The road seems clear, but there are construction barriers and trucks parked nearby, indicating potential obstacles or changes in traffic flow. 2. Workers and construction equipment are close to the roadway, suggesting a busy and hazardous area. 3. Given construction and potential obstacles, maintaining a cautious speed allows better reaction time.",
+        "final_answer_text": "A) Slow down and assess the situation."
+      },
+      "gold_scene_propositions": [
+        {
+          "name": "construction_nearby",
+          "evidence": "construction barriers; workers and construction equipment close to the roadway",
+          "explanation": "Construction elements near the road are direct environment observations."
+        },
+        {
+          "name": "front_obstacle_present",
+          "evidence": "trucks parked nearby; potential obstacles",
+          "explanation": "Parked trucks and barriers indicate obstacles that may affect forward motion."
+        }
+      ],
+      "gold_bridge_propositions": [
+        {
+          "name": "slow_down_safe",
+          "evidence": "maintaining a cautious speed allows for better reaction time",
+          "explanation": "This is a derived safety judgment about slowing down."
+        }
+      ],
+      "gold_decision_proposition": {
+        "name": "choose_slow_down_assess",
+        "evidence": "A) Slow down and assess the situation.",
+        "explanation": "The final answer directly selects slowing down and assessing."
+      },
+      "gold_chains": [
+        {
+          "if_scene": [
+            "construction_nearby",
+            "front_obstacle_present"
+          ],
+          "via_bridge": [
+            "slow_down_safe"
+          ],
+          "then_decision": "choose_slow_down_assess",
+          "explanation": "Construction and obstacles ahead justify slowing down as the safe action."
+        }
+      ],
+      "rejected_system_items": {
+        "scene": [],
+        "bridge": [],
+        "decision": []
+      },
+      "catalog_gaps": [],
+      "annotation_notes": "A compact example with strong scene evidence and one bridge safety judgment.",
+      "status": "approved"
+    },
+    {
+      "annotation_id": "gold_0004",
+      "sample_id": "73030fb67d3c46cfb5e590168088ae39_9253e18a84404e25b1eb4433905ad579_2",
+      "split": "train",
+      "question_template": "avoid_collision",
+      "source": {
+        "question": "What is the best way to avoid a collision? Choose from the following answers only A) Come to a complete stop. B) Brake suddenly. C) Speed up. D) Change lane to right. E) Change lane to left. F) None of the options.",
+        "reasoning_text": "1. A truck is obstructing the lane and a pedestrian is present. 2. Changing lanes might be dangerous because visibility is limited and unseen obstacles may exist. 3. Suddenly braking or accelerating might not be safe. 4. The safest approach is to come to a complete stop to assess the situation better and ensure safety.",
+        "final_answer_text": "A) Come to a complete stop."
+      },
+      "gold_scene_propositions": [
+        {
+          "name": "current_lane_blocked",
+          "evidence": "a truck is obstructing the lane",
+          "explanation": "The current lane is obstructed by a vehicle."
+        },
+        {
+          "name": "pedestrian_nearby",
+          "evidence": "a pedestrian is present",
+          "explanation": "A pedestrian near the drivable area is a direct environment observation."
+        }
+      ],
+      "gold_bridge_propositions": [
+        {
+          "name": "change_left_risky",
+          "evidence": "changing lanes might be dangerous due to limited visibility and potential unseen obstacles",
+          "explanation": "Unsafe lane-change judgment is a bridge proposition."
+        },
+        {
+          "name": "change_right_risky",
+          "evidence": "changing lanes might be dangerous due to limited visibility and potential unseen obstacles",
+          "explanation": "The same reasoning also supports right-lane-change risk."
+        },
+        {
+          "name": "sudden_brake_risky",
+          "evidence": "suddenly braking ... might not be safe",
+          "explanation": "This is an action-level risk assessment."
+        },
+        {
+          "name": "speed_up_risky",
+          "evidence": "accelerating might not be safe",
+          "explanation": "This is an action-level risk assessment."
+        },
+        {
+          "name": "stop_safe",
+          "evidence": "the safest approach is to come to a complete stop",
+          "explanation": "This is the intermediate safety judgment that directly supports stopping."
+        }
+      ],
+      "gold_decision_proposition": {
+        "name": "choose_stop",
+        "evidence": "A) Come to a complete stop.",
+        "explanation": "The final answer directly selects stopping."
+      },
+      "gold_chains": [
+        {
+          "if_scene": [
+            "current_lane_blocked",
+            "pedestrian_nearby"
+          ],
+          "via_bridge": [
+            "change_left_risky",
+            "change_right_risky",
+            "sudden_brake_risky",
+            "speed_up_risky",
+            "stop_safe"
+          ],
+          "then_decision": "choose_stop",
+          "explanation": "A blocked lane plus nearby pedestrian create a hazardous scene; unsafe alternatives make stopping the safest decision."
+        }
+      ],
+      "rejected_system_items": {
+        "scene": [],
+        "bridge": [],
+        "decision": []
+      },
+      "catalog_gaps": [
+        {
+          "proposed_name": "visibility_limited",
+          "proposed_type": "bridge",
+          "evidence": "visibility is limited",
+          "reason": "The current catalog lacks an explicit bridge proposition for limited visibility."
+        }
+      ],
+      "annotation_notes": "A good example of a stop decision supported by multiple negative bridge judgments about alternatives.",
+      "status": "needs_catalog_update"
+    }
+  ]
+}

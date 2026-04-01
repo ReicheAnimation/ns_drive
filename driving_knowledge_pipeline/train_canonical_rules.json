@@ -1,0 +1,18 @@
+{
+  "split": "train",
+  "catalog_version": "v1",
+  "knowledge_bases": {
+    "avoid_collision": {
+      "num_rules": 49,
+      "rules_file": "driving_knowledge_pipeline\\knowledge_bases\\avoid_collision_rules.json"
+    },
+    "least_likely_incident": {
+      "num_rules": 50,
+      "rules_file": "driving_knowledge_pipeline\\knowledge_bases\\least_likely_incident_rules.json"
+    },
+    "safest_action": {
+      "num_rules": 50,
+      "rules_file": "driving_knowledge_pipeline\\knowledge_bases\\safest_action_rules.json"
+    }
+  }
+}

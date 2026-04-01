@@ -1,0 +1,157 @@
+{
+  "version": "v1",
+  "description": "Controlled proposition catalog for action-only driving reasoning. Types: scene (environment observation), ego (ego vehicle observable state), bridge (intermediate judgment), decision (final action).",
+  "type_limits": {
+    "scene": 64,
+    "ego": 8,
+    "bridge": 64,
+    "decision": null
+  },
+  "propositions": [
+    {
+      "name": "front_vehicle_present",
+      "type": "scene",
+      "definition": "A vehicle is present ahead of the ego vehicle."
+    },
+    {
+      "name": "front_obstacle_present",
+      "type": "scene",
+      "definition": "An obstacle exists ahead and may interfere with forward movement."
+    },
+    {
+      "name": "pedestrian_nearby",
+      "type": "scene",
+      "definition": "A pedestrian is near the drivable area and may affect safety."
+    },
+    {
+      "name": "construction_nearby",
+      "type": "scene",
+      "definition": "Construction activity or roadwork is present near the ego vehicle."
+    },
+    {
+      "name": "current_lane_blocked",
+      "type": "scene",
+      "definition": "The current lane is partially or fully blocked."
+    },
+    {
+      "name": "right_lane_blocked",
+      "type": "scene",
+      "definition": "The right adjacent lane is blocked or unsafe to enter."
+    },
+    {
+      "name": "left_lane_blocked",
+      "type": "scene",
+      "definition": "The left adjacent lane is blocked or unsafe to enter."
+    },
+    {
+      "name": "left_lane_available",
+      "type": "scene",
+      "definition": "The left adjacent lane appears available for a safe lane change."
+    },
+    {
+      "name": "right_lane_available",
+      "type": "scene",
+      "definition": "The right adjacent lane appears available for a safe lane change."
+    },
+    {
+      "name": "road_congested",
+      "type": "scene",
+      "definition": "Traffic density or local road state indicates congestion."
+    },
+    {
+      "name": "ego_speed_low",
+      "type": "ego",
+      "definition": "The ego vehicle is traveling at low speed (inferred from text)."
+    },
+    {
+      "name": "ego_speed_moderate",
+      "type": "ego",
+      "definition": "The ego vehicle is traveling at moderate speed (inferred from text)."
+    },
+    {
+      "name": "ego_speed_high",
+      "type": "ego",
+      "definition": "The ego vehicle is traveling at high speed (inferred from text)."
+    },
+    {
+      "name": "maneuver_space_limited",
+      "type": "bridge",
+      "definition": "Available maneuvering space is limited for safe evasive actions."
+    },
+    {
+      "name": "speed_up_risky",
+      "type": "bridge",
+      "definition": "Accelerating is assessed as unsafe in the current context."
+    },
+    {
+      "name": "sudden_brake_risky",
+      "type": "bridge",
+      "definition": "Sudden braking is assessed as unsafe in the current context."
+    },
+    {
+      "name": "change_left_risky",
+      "type": "bridge",
+      "definition": "Changing lane to the left is assessed as unsafe."
+    },
+    {
+      "name": "change_right_risky",
+      "type": "bridge",
+      "definition": "Changing lane to the right is assessed as unsafe."
+    },
+    {
+      "name": "maintain_speed_safe",
+      "type": "bridge",
+      "definition": "Maintaining current speed is assessed as relatively safe."
+    },
+    {
+      "name": "slow_down_safe",
+      "type": "bridge",
+      "definition": "Slowing down is assessed as relatively safe."
+    },
+    {
+      "name": "stop_safe",
+      "type": "bridge",
+      "definition": "Coming to a complete stop is assessed as relatively safe."
+    },
+    {
+      "name": "choose_stop",
+      "type": "decision",
+      "definition": "Recommended driving action is to come to a complete stop."
+    },
+    {
+      "name": "choose_brake",
+      "type": "decision",
+      "definition": "Recommended driving action is to brake."
+    },
+    {
+      "name": "choose_speed_up",
+      "type": "decision",
+      "definition": "Recommended driving action is to accelerate."
+    },
+    {
+      "name": "choose_change_lane_left",
+      "type": "decision",
+      "definition": "Recommended driving action is to change lane to the left."
+    },
+    {
+      "name": "choose_change_lane_right",
+      "type": "decision",
+      "definition": "Recommended driving action is to change lane to the right."
+    },
+    {
+      "name": "choose_slow_down_assess",
+      "type": "decision",
+      "definition": "Recommended driving action is to slow down and assess the situation."
+    },
+    {
+      "name": "choose_maintain_speed",
+      "type": "decision",
+      "definition": "Recommended driving action is to maintain current speed."
+    },
+    {
+      "name": "choose_none",
+      "type": "decision",
+      "definition": "No listed option is suitable."
+    }
+  ]
+}

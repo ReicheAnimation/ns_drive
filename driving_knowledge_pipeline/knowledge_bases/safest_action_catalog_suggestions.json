@@ -1,0 +1,94 @@
+{
+  "question_template": "safest_action",
+  "catalog_version": "v1",
+  "num_unmapped_concepts": 69,
+  "priority_strategy": {
+    "applied": true,
+    "reason": "KB 'safest_action' has 69 unmapped concepts (>= threshold 5); prioritize scene propositions."
+  },
+  "proposed_new_propositions": [
+    {
+      "name": "blind_spot_present",
+      "type": "scene",
+      "definition": "An area around the ego vehicle is occluded from direct observation (left-right blind spots, behind pillars, etc.), preventing full awareness of surrounding traffic.",
+      "supporting_concepts": [
+        "blind spots"
+      ]
+    },
+    {
+      "name": "directional_signage_present",
+      "type": "scene",
+      "definition": "Directional, wayfinding, or navigational signs (arrows, exit numbers, route markers) are visible and may influence lane selection or route planning decisions.",
+      "supporting_concepts": [
+        "directional_signs"
+      ]
+    },
+    {
+      "name": "generic_vehicles_present",
+      "type": "scene",
+      "definition": "One or more vehicles are present in the driving environment without specific positioning or behavior details, representing general ambient traffic presence.",
+      "supporting_concepts": [
+        "other vehicles",
+        "surrounding_vehicles"
+      ]
+    },
+    {
+      "name": "red_light_active",
+      "type": "scene",
+      "definition": "A traffic signal displaying a red (stop) signal is visible, legally requiring the ego vehicle to come to a complete stop before the intersection stop line or crosswalk.",
+      "supporting_concepts": [
+        "traffic_light_red",
+        "traffic light in the 'front left' image is red"
+      ]
+    },
+    {
+      "name": "speed_bump_ahead",
+      "type": "scene",
+      "definition": "A speed bump or speed hump is visible ahead, requiring speed reduction to avoid vehicle damage or discomfort.",
+      "supporting_concepts": [
+        "speed_bump_ahead"
+      ]
+    },
+    {
+      "name": "stop_sign_visible",
+      "type": "scene",
+      "definition": "A stop sign is visible and requires the ego vehicle to come to a complete stop and yield right of way before proceeding.",
+      "supporting_concepts": []
+    },
+    {
+      "name": "vehicles_adjacent_to_roadway_edge",
+      "type": "scene",
+      "definition": "Vehicles are observed in close lateral proximity to the roadway edge, whether moving, stopped, or parked, potentially obstructing or creating hazard for road users.",
+      "supporting_concepts": [
+        "vehicles close to the road",
+        "vehicles near the road"
+      ]
+    },
+    {
+      "name": "yellow_light_active",
+      "type": "scene",
+      "definition": "A traffic signal displaying a yellow (caution) signal is visible, indicating an impending red light and typically requiring the vehicle to stop unless unsafe to do so.",
+      "supporting_concepts": []
+    },
+    {
+      "name": "pedestrian_unpredictable_movement",
+      "type": "bridge",
+      "definition": "Pedestrians are exhibiting erratic or unpredictable movement patterns that may cause them to enter the vehicle's path unexpectedly, elevating collision risk.",
+      "supporting_concepts": [
+        "pedestrian movement unpredictable",
+        "potential pedestrian movement",
+        "pedestrians that may cross the path",
+        "crossing or near the road"
+      ]
+    },
+    {
+      "name": "reduced_stopping_distance",
+      "type": "bridge",
+      "definition": "Current speed or following distance results in reduced vehicle stopping capability, creating elevated risk if sudden braking becomes necessary.",
+      "supporting_concepts": [
+        "collision_sudden_stop_risk",
+        "insufficient_reaction_time"
+      ]
+    }
+  ]
+}
