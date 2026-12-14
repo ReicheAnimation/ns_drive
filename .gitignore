@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.pt
+*.safetensors
+outputs/
+training_log/
+drivelmmo1/*_action_only.json
+driving_knowledge_pipeline/knowledge_bases/
+driving_knowledge_pipeline/*.json
+!driving_knowledge_pipeline/proposition_catalog_v1.json
+proposition_model/splits/
+proposition_model/train_data.json
+proposition_model/prop_vocab.json
+e2e_planning/Diffusion-Planner-main/nuscenes_ext/index*/

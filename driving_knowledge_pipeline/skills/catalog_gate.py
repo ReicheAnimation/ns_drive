@@ -1,6 +1,7 @@
 import json
 from typing import Any, Dict, List
 
+from driving_knowledge_pipeline.core.common import get_catalog_prompt_summary
 from driving_knowledge_pipeline.core.llm_client import OpenAIJsonClient
 from driving_knowledge_pipeline.skills.base import BaseSkill
 
@@ -14,9 +15,15 @@ class CatalogGateSkill(BaseSkill):
     def __init__(self, llm_client: OpenAIJsonClient, catalog: Dict[str, Any]) -> None:
         self.llm_client = llm_client
         self.catalog = catalog
+        self._catalog_summary_json: str = json.dumps(
+            get_catalog_prompt_summary(catalog), ensure_ascii=False
+        )
 
     def refresh_catalog(self, catalog: Dict[str, Any]) -> None:
         self.catalog = catalog
+        self._catalog_summary_json = json.dumps(
+            get_catalog_prompt_summary(catalog), ensure_ascii=False
+        )
 
     def run(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         proposals = payload.get("proposals", [])
@@ -29,7 +36,7 @@ class CatalogGateSkill(BaseSkill):
             "non-redundant with the existing catalog, and well-defined. "
             "Return strict JSON only."
         )
-        catalog_summary = json.dumps(self.catalog, ensure_ascii=False)
+        catalog_summary = self._catalog_summary_json
         proposals_json = json.dumps(proposals, ensure_ascii=False)
         user_prompt = f"""
 Task:

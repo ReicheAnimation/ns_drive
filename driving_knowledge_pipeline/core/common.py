@@ -32,7 +32,7 @@ def build_unified_sample(item: Dict[str, Any], split: str = "train") -> Dict[str
     question = item.get("question", "")
     sample_id = item.get("idx", "")
 
-    if split == "train":
+    if split == "train" or "answer" in item:
         answer = item.get("answer", "")
         reasoning_text, final_answer = parse_train_answer(answer) if isinstance(answer, str) else ("", "")
     else:
@@ -148,66 +148,55 @@ def apply_new_propositions(
     return accepted, rejected
 
 
-def build_decision_from_final_answer(final_answer_text: str) -> Dict[str, str]:
-    text = final_answer_text.lower()
-    if "complete stop" in text or "come to a complete stop" in text:
-        return {"name": "choose_stop", "explanation": "Mapped from final answer option indicating complete stop."}
-    if "brake" in text:
-        return {"name": "choose_brake", "explanation": "Mapped from final answer option indicating brake."}
-    if "speed up" in text or "accelerat" in text:
-        return {"name": "choose_speed_up", "explanation": "Mapped from final answer option indicating acceleration."}
-    if "change lane to left" in text or "move left" in text:
-        return {"name": "choose_change_lane_left", "explanation": "Mapped from final answer indicating left lane change."}
-    if "change lane to right" in text or "move right" in text:
-        return {"name": "choose_change_lane_right", "explanation": "Mapped from final answer indicating right lane change."}
-    if "maintain speed" in text or "maintain the current speed" in text:
-        return {"name": "choose_maintain_speed", "explanation": "Mapped from final answer option indicating maintain speed."}
-    if "slow down and assess" in text or "slow down" in text:
-        return {"name": "choose_slow_down_assess", "explanation": "Mapped from final answer indicating slow down and assess."}
-    if "none of the options" in text:
-        return {"name": "choose_none", "explanation": "Mapped from final answer option indicating no suitable option."}
-    return {"name": "", "explanation": "Could not deterministically map final answer to decision proposition."}
-
-
-def build_chain_from_props(
-    propositions: List[Dict[str, Any]],
-    decision_name: str,
-    type_map: Dict[str, str],
-) -> List[Dict[str, Any]]:
-    if not decision_name:
-        return []
-    antecedent_types = {"scene", "ego"}
-    scene_if = sorted(
-        {
-            p["name"]
-            for p in propositions
-            if isinstance(p, dict)
-            and isinstance(p.get("name", ""), str)
-            and type_map.get(p["name"]) in antecedent_types
-        }
-    )
-    bridge_via = sorted(
-        {
-            p["name"]
-            for p in propositions
-            if isinstance(p, dict)
-            and isinstance(p.get("name", ""), str)
-            and type_map.get(p["name"]) == "bridge"
-        }
-    )
-    if not scene_if:
-        return []
-    return [
-        {
-            "if": scene_if,
-            "via": bridge_via,
-            "then": decision_name,
-            "explanation": "Deterministic chain: scene/ego antecedents, bridge intermediaries, decision consequent.",
-        }
-    ]
-
-
 def chunk_list(items: List[Any], chunk_size: int) -> List[List[Any]]:
     if chunk_size <= 0:
         raise ValueError("chunk_size must be positive.")
     return [items[i : i + chunk_size] for i in range(0, len(items), chunk_size)]
+
+
+def is_catalog_full(catalog: Dict[str, Any]) -> bool:
+    """Return True when every expandable type (scene / ego / bridge) has reached its limit.
+
+    Used as a fast-path guard to skip LLM catalog-extension calls and unmapped-concept
+    collection once the catalog can no longer accept new propositions of any kind.
+    """
+    counts = count_catalog_types(catalog)
+    limits = get_catalog_type_limits(catalog)
+    expandable_types = {"scene", "ego", "bridge"}
+    return all(
+        counts.get(t, 0) >= limits.get(t, 0)
+        for t in expandable_types
+    )
+
+
+def get_catalog_prompt_summary(catalog: Dict[str, Any]) -> Dict[str, Any]:
+    """Return a compact catalog representation suitable for LLM prompts.
+
+    Instead of serialising the full catalog (potentially 33 KB+), this function
+    produces a lightweight dict containing only the information the LLM actually
+    needs for proposition validation and proposal tasks:
+
+    * ``type_counts``      – current count per type
+    * ``type_limits``      – maximum allowed per type
+    * ``propositions``     – list of {name, type, definition} only (no extra fields)
+
+    Keeping the full ``definition`` field lets the LLM identify semantic overlap
+    when deciding whether a new concept is already covered; omitting every other
+    metadata field reduces payload size significantly.
+    """
+    counts = count_catalog_types(catalog)
+    limits = get_catalog_type_limits(catalog)
+    slim_propositions = [
+        {
+            "name": p["name"],
+            "type": p.get("type", ""),
+            "definition": p.get("definition", ""),
+        }
+        for p in catalog.get("propositions", [])
+        if isinstance(p, dict) and "name" in p
+    ]
+    return {
+        "type_counts": counts,
+        "type_limits": limits,
+        "propositions": slim_propositions,
+    }

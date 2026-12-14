@@ -5,6 +5,7 @@ from driving_knowledge_pipeline.core.common import (
     catalog_name_set,
     catalog_type_map,
     count_catalog_types,
+    get_catalog_prompt_summary,
     get_catalog_type_limits,
 )
 from driving_knowledge_pipeline.core.llm_client import OpenAIJsonClient
@@ -19,11 +20,17 @@ class PropositionAttributionSkill(BaseSkill):
         self.catalog = catalog
         self.catalog_names = catalog_name_set(catalog)
         self.catalog_types = catalog_type_map(catalog)
+        self._catalog_summary_json: str = json.dumps(
+            get_catalog_prompt_summary(catalog), ensure_ascii=False
+        )
 
     def refresh_catalog(self, catalog: Dict[str, Any]) -> None:
         self.catalog = catalog
         self.catalog_names = catalog_name_set(catalog)
         self.catalog_types = catalog_type_map(catalog)
+        self._catalog_summary_json = json.dumps(
+            get_catalog_prompt_summary(catalog), ensure_ascii=False
+        )
 
     def run(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         sample = payload["normalized_sample"]
@@ -53,7 +60,7 @@ Concepts:
 {json.dumps({"concepts": concepts}, ensure_ascii=False)}
 
 Catalog:
-{json.dumps(self.catalog, ensure_ascii=False)}
+{self._catalog_summary_json}
 
 Output JSON:
 {{
