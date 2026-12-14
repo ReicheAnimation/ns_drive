@@ -49,4 +49,8 @@ python smoke_pipeline.py
 
 The last check uses synthetic images, simulated annotations, a tiny backbone and stand-in nuScenes records. It exercises V2 optimization, checkpoint reload, patch export, symbolic fitting, decision join and a CPU planner update. Full dataset indexing, provider access, pretrained weights and distributed execution require separate validation.
 
-Planner modules are based on Diffusion-Planner. Evaluation references UniAD. Retain upstream attribution and applicable license terms.
+## Acknowledgments
+
+We thank Yinan Zheng and colleagues for releasing Diffusion Planner (ICLR 2025). FORGE's trajectory planner adapts their conditional diffusion formulation and implementation to condition trajectory denoising on symbolic decisions. [Paper](https://arxiv.org/abs/2501.15564) | [Official implementation](https://github.com/ZhengYinan-AIR/Diffusion-Planner)
+
+The planning evaluation code references UniAD. Retain upstream attribution and applicable license terms.
